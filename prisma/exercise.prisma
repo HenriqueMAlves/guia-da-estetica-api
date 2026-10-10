@@ -9,4 +9,8 @@ model Exercise {
   active      Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  // Relations
+  workoutId String       @map("workout_id")
+  workout   DailyWorkout @relation(fields: [workoutId], references: [id])
 }
