@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: root
-      POSTGRES_DB: guia_estetica
+      POSTGRES_DB: guia-estetica-dev
     ports:
       - "5432:5432"
     volumes:
