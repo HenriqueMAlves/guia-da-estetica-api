@@ -4,12 +4,14 @@ import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/databse.module.js';
 import { UserModule } from './modules/users/users.module.js';
 import { ExerciseModule } from './modules/exercise/exercise.module.js';
+import { DailyWorkoutModule } from './modules/daily-workout/daily-workout.module.js';
 
 @Module({
   imports: [
     DatabaseModule, 
     UserModule,
     ExerciseModule,
+    DailyWorkoutModule,
   ],
   controllers: [AppController],
   providers: [AppService],
