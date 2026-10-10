@@ -20,7 +20,7 @@ collection:
         meta:
           id: req_155b8e593b394b9a9bbadfabc45f5137
           created: 1789302818392
-          modified: 1791635565334
+          modified: 1791658584079
           isPrivate: false
           description: ""
           sortKey: -1789303921230
@@ -47,7 +47,7 @@ collection:
         meta:
           id: req_56ba2e3c63c04fa2a43b76e5fdd90732
           created: 1789303942323
-          modified: 1791635596548
+          modified: 1791658557859
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -56,9 +56,10 @@ collection:
           mimeType: application/json
           text: |-
             {
-            	"name": "teste22",
-            	"email": "teste22@email.com",
-            	"password": "teste22"
+            	"name": "teste3",
+            	"email": "teste3@email.com",
+            	"password": "teste22",
+            	"active": true
             }
         headers:
           - name: Content-Type
@@ -128,6 +129,143 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Exercise
+    meta:
+      id: fld_0745a837155e40aa89cfafa5c54a2a76
+      created: 1791666273281
+      modified: 1791666273281
+      sortKey: -1789303918577
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/exercise/8dfbaa7b-bdff-4be2-a4a8-206102189b2e"
+        name: Delete
+        meta:
+          id: req_0aefd3ed67464f298108e2ce2e19a747
+          created: 1791666273281
+          modified: 1791666820560
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921130
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/exercise"
+        name: Find-All
+        meta:
+          id: req_1d88b415f0bb46f495dd053f2966ea63
+          created: 1791666273281
+          modified: 1791666296351
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921230
+        method: GET
+        parameters:
+          - name: filter
+            value: '{ "where": { "name": "admin" } }'
+            description: ""
+            disabled: true
+          - name: filter
+            value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
+            description: ""
+            disabled: true
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/exercise"
+        name: Create
+        meta:
+          id: req_22118118a7f9408283f1366885e17093
+          created: 1791666273281
+          modified: 1791666650325
+          isPrivate: false
+          description: ""
+          sortKey: -1789303942323
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Rosca direta com barra W",
+            	"type": "Biceps",
+            	"sets": "3",
+            	"reps": "8-12",
+            	"rest_time": 60,
+            	"observation": "Escapula aberta / Contrair abdomen",
+            	"active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/exercise/eab3f5e8-18d1-4ffd-b21d-6a5e1f1a6e42"
+        name: Update
+        meta:
+          id: req_d3dab0f4d6ec448a8de6e493abdf49b1
+          created: 1791666273281
+          modified: 1791666759096
+          isPrivate: false
+          description: ""
+          sortKey: -1789303931776.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Rosca direta com barra W",
+            	"type": "Biceps",
+            	"sets": "3",
+            	"reps": "8-12",
+            	"rest_time": 60,
+            	"observation": "Escapula aberta / Contrair abdomen",
+            	"active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/exercise/eab3f5e8-18d1-4ffd-b21d-6a5e1f1a6e42"
+        name: Find-By-Id
+        meta:
+          id: req_d62cdadac6b64ca3b10562c90075169d
+          created: 1791666273281
+          modified: 1791666745862
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921180
+        method: GET
         settings:
           renderRequestBody: true
           encodeUrl: true
