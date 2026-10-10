@@ -1,5 +1,4 @@
 import { jest, describe, it, expect, beforeEach } from '@jest/globals';
-import { Prisma } from '../../../generated/prisma/client.js';
 import { ExerciseService } from '../exercise.service.js';
 
 const mockPrisma: any = {
