@@ -3,7 +3,7 @@ import { GenericService } from './generic.service.js';
 import { Prisma } from '../../generated/prisma/client.js';
 
 export abstract class GenericController<CreateDto, UpdateDto> {
-  constructor(private readonly service: GenericService<Prisma.UserDelegate, CreateDto, UpdateDto>) { }
+  constructor(private readonly service: GenericService<any, CreateDto, UpdateDto>) { }
 
   @Post()
   create(@Body() data: CreateDto) {
