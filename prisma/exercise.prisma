@@ -1,0 +1,12 @@
+model Exercise {
+  id          String   @id @default(uuid())
+  name        String
+  type        String
+  sets        String
+  reps        String
+  rest_time   Int?
+  observation String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
