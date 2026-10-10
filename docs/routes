@@ -1,0 +1,162 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: guia-da-estetica
+meta:
+  id: wrk_f8ec1ce4754e443f90d1d263885a2d5d
+  created: 1789240036009
+  modified: 1789240080278
+  description: ""
+collection:
+  - name: User
+    meta:
+      id: fld_d2279c9cd43e4b8e9df76d363f88f6fc
+      created: 1789303918627
+      modified: 1789303918627
+      sortKey: -1789303918627
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/user"
+        name: Find-All
+        meta:
+          id: req_155b8e593b394b9a9bbadfabc45f5137
+          created: 1789302818392
+          modified: 1791635565334
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921230
+        method: GET
+        parameters:
+          - name: filter
+            value: '{ "where": { "name": "admin" } }'
+            description: ""
+            disabled: true
+          - name: filter
+            value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
+            description: ""
+            disabled: true
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/user"
+        name: Create
+        meta:
+          id: req_56ba2e3c63c04fa2a43b76e5fdd90732
+          created: 1789303942323
+          modified: 1791635596548
+          isPrivate: false
+          description: ""
+          sortKey: -1789303942323
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "teste22",
+            	"email": "teste22@email.com",
+            	"password": "teste22"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/user/f8d9e520-ae5f-4395-8c79-482a24de680e"
+        name: Find-By-Id
+        meta:
+          id: req_50e6e3ba3d204486970183ea8e151ca6
+          created: 1789304339368
+          modified: 1791634857038
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921180
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/user/18b1bf60-ba6c-4c0f-9826-33ca0048ab7a"
+        name: Delete
+        meta:
+          id: req_526d3a65ac04469e90a60b20ffa81572
+          created: 1789305327458
+          modified: 1791634791679
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921130
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/user/f8d9e520-ae5f-4395-8c79-482a24de680e"
+        name: Update
+        meta:
+          id: req_3d6e9f0d1dd0492f9c36523f27da0e80
+          created: 1789305395290
+          modified: 1791634874969
+          isPrivate: false
+          description: ""
+          sortKey: -1789303931776.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "teste-alterado",
+            	"email": "teste@email.com",
+            	"password": "teste"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_4e164a4dddf1b95596a3e373ca4897656c42ae00
+    created: 1789240061868
+    modified: 1789240061868
+environments:
+  name: Base Environment
+  meta:
+    id: env_4e164a4dddf1b95596a3e373ca4897656c42ae00
+    created: 1789240036012
+    modified: 1789240061812
+    isPrivate: false
+  subEnvironments:
+    - name: dev
+      meta:
+        id: env_434135640bfc40649e8faafd28fb1be2
+        created: 1789303821789
+        modified: 1789303868052
+        isPrivate: true
+        sortKey: 1789303821789
+      data:
+        base_url: http://localhost:3000
+      color: "#4dff00"
