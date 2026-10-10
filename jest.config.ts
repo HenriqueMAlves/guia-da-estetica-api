@@ -1,5 +1,5 @@
 import type { Config } from 'jest';
-import { pathsToModuleNameMapper } from 'ts-jest';
+import { ESM_TS_TRANSFORM_PATTERN, pathsToModuleNameMapper, TS_EXT_TO_TREAT_AS_ESM } from 'ts-jest';
 import ts from 'typescript';
 
 // Path aliases (e.g. the ones added by `nest g library`) live in tsconfig.json,
@@ -14,10 +14,21 @@ const config: Config = {
   moduleFileExtensions: ['js', 'json', 'ts'],
   rootDir: '.',
   testRegex: '.*\\.spec\\.ts$',
+  extensionsToTreatAsEsm: [...TS_EXT_TO_TREAT_AS_ESM],
   transform: {
-    '^.+\\.(t|j)s$': 'ts-jest',
+    [ESM_TS_TRANSFORM_PATTERN]: [
+      'ts-jest',
+      {
+        //...other `ts-jest` options
+        useESM: true,
+        tsconfig: './tsconfig.json'
+      },
+    ],
   },
-  moduleNameMapper: pathsToModuleNameMapper(paths, { prefix: '<rootDir>/' }),
+  moduleNameMapper: {
+    '^src/(.*)$': '<rootDir>/src/$1',
+    '^(\\.\\.?/.*)\\.js$': '$1'
+  },
   collectCoverageFrom: [
     'src/**/*.(t|j)s',
     'libs/**/*.(t|j)s',

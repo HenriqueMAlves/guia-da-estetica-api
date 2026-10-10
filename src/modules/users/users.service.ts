@@ -1,12 +1,12 @@
 import { Injectable } from "@nestjs/common";
-import { Prisma } from "../../generated/prisma/client";
-import { PrismaService } from "../../database/prisma.service";
-import { GenericService } from "../generic/generic.service";
+import { Prisma } from "../../generated/prisma/client.js";
+import { PrismaService } from "../../database/prisma.service.js";
+import { GenericService } from "../generic/generic.service.js";
 
 @Injectable()
 export class UserService extends GenericService<Prisma.UserDelegate, Prisma.UserCreateInput, Prisma.UserUpdateInput> {
     constructor(private readonly prisma: PrismaService) {
-        super(prisma.user);
+        super((prisma as any).user ?? (prisma as any).prisma?.user);
     }
 
     override async create(data: Prisma.UserCreateInput) {

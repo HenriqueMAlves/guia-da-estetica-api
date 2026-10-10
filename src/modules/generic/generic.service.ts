@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
-import type { IFindManyArgs, IModelDelegate, IStandardResponse } from './types';
+import type { IFindManyArgs, IModelDelegate, IStandardResponse } from './types.js';
 
 @Injectable()
 export abstract class GenericService<T, CreateDto, UpdateDto> {
