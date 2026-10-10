@@ -1,6 +1,6 @@
 import { Get, Post, Body, Patch, Param, Delete, Query, ParseUUIDPipe } from '@nestjs/common';
-import { GenericService } from './generic.service';
-import { Prisma } from '../../generated/prisma/client';
+import { GenericService } from './generic.service.js';
+import { Prisma } from '../../generated/prisma/client.js';
 
 export abstract class GenericController<CreateDto, UpdateDto> {
   constructor(private readonly service: GenericService<Prisma.UserDelegate, CreateDto, UpdateDto>) { }

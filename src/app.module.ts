@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { DatabaseModule } from './database/databse.module';
-import { UserModule } from './modules/users/users.module';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { DatabaseModule } from './database/databse.module.js';
+import { UserModule } from './modules/users/users.module.js';
 
 @Module({
   imports: [
