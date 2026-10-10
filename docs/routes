@@ -11,8 +11,8 @@ collection:
     meta:
       id: fld_d2279c9cd43e4b8e9df76d363f88f6fc
       created: 1789303918627
-      modified: 1789303918627
-      sortKey: -1789303918627
+      modified: 1791669259819
+      sortKey: -1789303918552
       description: ""
     children:
       - url: "{{ _.base_url }}/user"
@@ -141,8 +141,8 @@ collection:
     meta:
       id: fld_0745a837155e40aa89cfafa5c54a2a76
       created: 1791666273281
-      modified: 1791666273281
-      sortKey: -1789303918577
+      modified: 1791669291873
+      sortKey: -1789303918558.25
       description: ""
     children:
       - url: "{{ _.base_url }}/exercise/8dfbaa7b-bdff-4be2-a4a8-206102189b2e"
@@ -266,6 +266,138 @@ collection:
           description: ""
           sortKey: -1789303921180
         method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: DailyWorkout
+    meta:
+      id: fld_b8629607396c42c59b3ac627235938ab
+      created: 1791669244382
+      modified: 1791669261351
+      sortKey: -1789303918564.5
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/daily-workout/2ec9c368-614c-403c-b063-76f91b857b9f"
+        name: Find-By-Id
+        meta:
+          id: req_0f04bdd9436f46a8bf8025dbc969ee6b
+          created: 1791669244382
+          modified: 1791669937591
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921180
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/daily-workout"
+        name: Find-All
+        meta:
+          id: req_7de9f32ca9184d56a104d564706dd556
+          created: 1791669244382
+          modified: 1791669319220
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921230
+        method: GET
+        parameters:
+          - name: filter
+            value: '{ "where": { "name": "admin" } }'
+            description: ""
+            disabled: true
+          - name: filter
+            value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
+            description: ""
+            disabled: true
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/daily-workout"
+        name: Create
+        meta:
+          id: req_9d994d8effc04f53b99cbd8a55bfadcf
+          created: 1791669244382
+          modified: 1791669961000
+          isPrivate: false
+          description: ""
+          sortKey: -1789303942323
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"title": "Peito / Triceps",
+            	"weekday": "qui",
+            	"observation": "",
+            	"active": true,
+            	"userId": "1ae57c1e-630b-4371-b534-5967f88e7270"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/daily-workout/2ec9c368-614c-403c-b063-76f91b857b9f"
+        name: Delete
+        meta:
+          id: req_d4375877448049cbba917a75051478e5
+          created: 1791669244382
+          modified: 1791669945611
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921130
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/daily-workout/84435c85-4aa8-4d94-be47-011f382fe8f4"
+        name: Update
+        meta:
+          id: req_eb0887a47c924befbc6543643904d35c
+          created: 1791669244382
+          modified: 1791669990576
+          isPrivate: false
+          description: ""
+          sortKey: -1789303931776.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"title": "Biceps / Antebraço",
+            	"weekday": "seg",
+            	"observation": "",
+            	"active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
         settings:
           renderRequestBody: true
           encodeUrl: true
