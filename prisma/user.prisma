@@ -10,4 +10,5 @@ model User {
   // Relations
   dailyWorkouts DailyWorkout[]
   diets Diet[]
+  bodyMetrics BodyMetrics[]
 }
