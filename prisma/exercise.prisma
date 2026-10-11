@@ -12,5 +12,5 @@ model Exercise {
 
   // Relations
   workoutId String       @map("workout_id")
-  workout   DailyWorkout @relation(fields: [workoutId], references: [id])
+  workout   DailyWorkout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
 }
