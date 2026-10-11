@@ -31,7 +31,7 @@ describe('DietService', () => {
     });
 
     describe('findAll()', () => {
-        it('should find all workouts filtered by weekday', async () => {
+        it('should find all diets filtered by diet_goal', async () => {
             mockPrisma.diet.findMany.mockResolvedValue([diet]);
 
             const query = { where: { diet_goal: diet.diet_goal } };
@@ -41,7 +41,7 @@ describe('DietService', () => {
     });
 
     describe('findOne()', () => {
-        it('should find a workout by id', async () => {
+        it('should find a diet by id', async () => {
             mockPrisma.diet.findUnique.mockResolvedValue(diet);
 
             const result = await service.findOne(diet.id);
