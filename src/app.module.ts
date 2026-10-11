@@ -8,6 +8,7 @@ import { DailyWorkoutModule } from './modules/daily-workout/daily-workout.module
 import { DietModule } from './modules/diet/diet.module.js';
 import { MealModule } from './modules/meal/meal.module.js';
 import { FoodModule } from './modules/food/food.module.js';
+import { BodyMetricsModule } from './modules/body-metrics/body-metrics.module.js';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { FoodModule } from './modules/food/food.module.js';
     DietModule,
     MealModule,
     FoodModule,
+    BodyMetricsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

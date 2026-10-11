@@ -279,8 +279,8 @@ collection:
     meta:
       id: fld_b8629607396c42c59b3ac627235938ab
       created: 1791669244382
-      modified: 1791669261351
-      sortKey: -1789303918564.5
+      modified: 1791719678047
+      sortKey: -1789303918562.1562
       description: ""
     children:
       - url: "{{ _.base_url }}/daily-workout/2ec9c368-614c-403c-b063-76f91b857b9f"
@@ -803,6 +803,173 @@ collection:
           description: ""
           sortKey: -1789303921130
         method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: BodyMetrics
+    meta:
+      id: fld_125e1686f4c2456caf0d9632ec7b2e90
+      created: 1791719656038
+      modified: 1791719689324
+      sortKey: -1789303918562.9375
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/body-metrics/0e9ae49b-bfae-4090-a67e-5eb94fcfcb99"
+        name: Delete
+        meta:
+          id: req_0647daeb40014d0baf1160257a2e8b11
+          created: 1791719656038
+          modified: 1791720017882
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921130
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/body-metrics/2ec9c368-614c-403c-b063-76f91b857b9f"
+        name: Find-By-Id
+        meta:
+          id: req_7916579e19334958a24e05034d76b555
+          created: 1791719656038
+          modified: 1791719725446
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921180
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/body-metrics"
+        name: Create
+        meta:
+          id: req_c27f7ade286948e89ffcf02b56009fac
+          created: 1791719656038
+          modified: 1791719903194
+          isPrivate: false
+          description: ""
+          sortKey: -1789303942323
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "age": 28,
+              "height": 182,
+              "weight": 76,
+              "gender": "MALE",
+              "waist": 86,
+              "neck": 36,
+              "hip": null,
+              "userId": "1ae57c1e-630b-4371-b534-5967f88e7270"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/body-metrics/e2e872a1-3ecc-413c-a08e-25bc74d1bd62"
+        name: Update
+        meta:
+          id: req_cd8e06d741304aedaeb772f8c3835aab
+          created: 1791719656038
+          modified: 1791720188709
+          isPrivate: false
+          description: ""
+          sortKey: -1789303931776.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "age": 28,
+              "height": 182,
+              "weight": 101,
+              "gender": "MALE",
+              "waist": 86,
+              "neck": 36,
+              "hip": null,
+              "userId": "1ae57c1e-630b-4371-b534-5967f88e7270"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/body-metrics"
+        name: Find-All
+        meta:
+          id: req_f1785af2850746259cbb47c8bac85560
+          created: 1791719656038
+          modified: 1791719992190
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921230
+        method: GET
+        parameters:
+          - name: filter
+            value: '{ "where": { "name": "admin" } }'
+            description: ""
+            disabled: true
+          - name: filter
+            value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
+            description: ""
+            disabled: true
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url
+          }}/body-metrics/user-average/1ae57c1e-630b-4371-b534-5967f88e7270"
+        name: Find-User-Average
+        meta:
+          id: req_29f619dd78fc4413be46ee6bb5470406
+          created: 1791719967670
+          modified: 1791719998326
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921205
+        method: GET
+        parameters:
+          - name: filter
+            value: '{ "where": { "name": "admin" } }'
+            description: ""
+            disabled: true
+          - name: filter
+            value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
+            description: ""
+            disabled: true
         settings:
           renderRequestBody: true
           encodeUrl: true
