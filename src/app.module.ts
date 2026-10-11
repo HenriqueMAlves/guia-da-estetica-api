@@ -5,6 +5,7 @@ import { DatabaseModule } from './database/databse.module.js';
 import { UserModule } from './modules/users/users.module.js';
 import { ExerciseModule } from './modules/exercise/exercise.module.js';
 import { DailyWorkoutModule } from './modules/daily-workout/daily-workout.module.js';
+import { DietModule } from './modules/diet/diet.module.js';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { DailyWorkoutModule } from './modules/daily-workout/daily-workout.module
     UserModule,
     ExerciseModule,
     DailyWorkoutModule,
+    DietModule,
   ],
   controllers: [AppController],
   providers: [AppService],

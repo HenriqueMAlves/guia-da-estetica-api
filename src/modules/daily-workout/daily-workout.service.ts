@@ -29,7 +29,7 @@ export class DailyWorkoutService extends GenericService<Prisma.DailyWorkoutDeleg
             },
         };
 
-        return this.orderByWeekday(await super.findOne(id, filter));
+        return await super.findOne(id, filter);
     }
 
     private orderByWeekday(response?: IStandardResponse<any>) {

@@ -39,13 +39,12 @@ describe('DailyWorkoutService', () => {
         });
     });
 
-    describe('findAll()', () => {
+    describe('findOne()', () => {
         it('should find a workout by id', async () => {
-            mockPrisma.dailyWorkout.findMany.mockResolvedValue(dailyWorkout);
+            mockPrisma.dailyWorkout.findUnique.mockResolvedValue(dailyWorkout);
 
-            const query = { where: { id: dailyWorkout.id } };
-            const result = await service.findAll(query);
-            expect(result?.data.id).toEqual(dailyWorkout.id); 
+            const result = await service.findOne(dailyWorkout.id);
+            expect(result?.data).toEqual(dailyWorkout); 
         });
     });
 
