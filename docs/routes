@@ -195,7 +195,7 @@ collection:
         meta:
           id: req_22118118a7f9408283f1366885e17093
           created: 1791666273281
-          modified: 1791666650325
+          modified: 1791679294755
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -204,13 +204,14 @@ collection:
           mimeType: application/json
           text: |-
             {
-            	"name": "Rosca direta com barra W",
+            	"name": "Rosca direta no cross polia baixa",
             	"type": "Biceps",
             	"sets": "3",
             	"reps": "8-12",
             	"rest_time": 60,
             	"observation": "Escapula aberta / Contrair abdomen",
-            	"active": true
+            	"active": true,
+            	"workoutId": "84435c85-4aa8-4d94-be47-011f382fe8f4"
             }
         headers:
           - name: Content-Type
@@ -394,6 +395,140 @@ collection:
             	"weekday": "seg",
             	"observation": "",
             	"active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Diet
+    meta:
+      id: fld_f69142e1431d4ccdb4be922ed5f5420e
+      created: 1791680874987
+      modified: 1791680874987
+      sortKey: -1789303918561.375
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/diet/08df7f3c-30d1-4083-999c-3d26967761ff"
+        name: Delete
+        meta:
+          id: req_3d385ae64588434fa70e9942c8f39d35
+          created: 1791680874987
+          modified: 1791681153956
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921130
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/diet"
+        name: Find-All
+        meta:
+          id: req_516fda56112b4c01a0b3bc0f3b0bd8e6
+          created: 1791680874987
+          modified: 1791680893543
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921230
+        method: GET
+        parameters:
+          - name: filter
+            value: '{ "where": { "name": "admin" } }'
+            description: ""
+            disabled: true
+          - name: filter
+            value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
+            description: ""
+            disabled: true
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/diet/08df7f3c-30d1-4083-999c-3d26967761ff"
+        name: Find-By-Id
+        meta:
+          id: req_64aaab185bed477ba2406aba63d410bb
+          created: 1791680874987
+          modified: 1791681146933
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921180
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/diet/08df7f3c-30d1-4083-999c-3d26967761ff"
+        name: Update
+        meta:
+          id: req_6e01de14267340e1a9071de3c35f3fae
+          created: 1791680874987
+          modified: 1791681087942
+          isPrivate: false
+          description: ""
+          sortKey: -1789303931776.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"title": "Dieta principal",
+            	"diet_goal": "DEFICIT",
+            	"percent_goal": 15,
+            	"observation": "Dieta Principal alterado",
+            	"active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/diet"
+        name: Create
+        meta:
+          id: req_b1d01360be6b431881f50ab2bf14498b
+          created: 1791680874987
+          modified: 1791681322759
+          isPrivate: false
+          description: ""
+          sortKey: -1789303942323
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"title": "Dieta principal",
+            	"diet_goal": "DEFICIT",
+            	"percent_goal": 15,
+            	"observation": "Dieta Principal",
+            	"active": true,
+            	"userId": "1ae57c1e-630b-4371-b534-5967f88e7270"
             }
         headers:
           - name: Content-Type
