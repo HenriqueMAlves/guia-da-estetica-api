@@ -29,6 +29,26 @@ describe('DailyWorkoutService', () => {
         service = new DailyWorkoutService(mockPrisma);
     });
 
+    describe('findAll()', () => {
+        it('should find all workouts filtered by weekday', async () => {
+            mockPrisma.dailyWorkout.findMany.mockResolvedValue([dailyWorkout]);
+
+            const query = { where: { weekday: dailyWorkout.weekday } };
+            const result = await service.findAll(query);
+            expect(result?.data).toEqual([dailyWorkout]); 
+        });
+    });
+
+    describe('findAll()', () => {
+        it('should find a workout by id', async () => {
+            mockPrisma.dailyWorkout.findMany.mockResolvedValue(dailyWorkout);
+
+            const query = { where: { id: dailyWorkout.id } };
+            const result = await service.findAll(query);
+            expect(result?.data.id).toEqual(dailyWorkout.id); 
+        });
+    });
+
     describe('orderByWeekday()', () => {
         it('should ordenate workouts by weekday', async () => {
             const workout2 = { ...dailyWorkout, id: 'uuid2', weekday: 'ter' };
