@@ -11,7 +11,25 @@ export class DailyWorkoutService extends GenericService<Prisma.DailyWorkoutDeleg
     }
 
     override async findAll(query?: Record<string, any>) {
-        return this.orderByWeekday(await super.findAll(query));
+        const filter = {
+            ...query,
+            include: { 
+                exercises: true,
+            },
+        };
+
+        return this.orderByWeekday(await super.findAll(filter));
+    }
+
+    override async findOne(id: string, query?: Record<string, any>) {
+        const filter = {
+            ...query,
+            include: { 
+                exercises: true,
+            },
+        };
+
+        return this.orderByWeekday(await super.findOne(id, filter));
     }
 
     private orderByWeekday(response?: IStandardResponse<any>) {
