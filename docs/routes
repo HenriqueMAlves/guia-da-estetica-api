@@ -195,7 +195,7 @@ collection:
         meta:
           id: req_22118118a7f9408283f1366885e17093
           created: 1791666273281
-          modified: 1791679294755
+          modified: 1791682480683
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -211,7 +211,7 @@ collection:
             	"rest_time": 60,
             	"observation": "Escapula aberta / Contrair abdomen",
             	"active": true,
-            	"workoutId": "84435c85-4aa8-4d94-be47-011f382fe8f4"
+            	"workoutId": "c3bec7e9-a3f1-4763-895a-8f6e3306e7eb"
             }
         headers:
           - name: Content-Type
@@ -333,7 +333,7 @@ collection:
         meta:
           id: req_9d994d8effc04f53b99cbd8a55bfadcf
           created: 1791669244382
-          modified: 1791669961000
+          modified: 1791682465726
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -342,7 +342,7 @@ collection:
           mimeType: application/json
           text: |-
             {
-            	"title": "Peito / Triceps",
+            	"title": "Teste",
             	"weekday": "qui",
             	"observation": "",
             	"active": true,
@@ -359,12 +359,12 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/daily-workout/2ec9c368-614c-403c-b063-76f91b857b9f"
+      - url: "{{ _.base_url }}/daily-workout/c3bec7e9-a3f1-4763-895a-8f6e3306e7eb"
         name: Delete
         meta:
           id: req_d4375877448049cbba917a75051478e5
           created: 1791669244382
-          modified: 1791669945611
+          modified: 1791682496425
           isPrivate: false
           description: ""
           sortKey: -1789303921130
@@ -533,6 +533,276 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Meal
+    meta:
+      id: fld_5b39caaa543045d8917d95b41b88edaa
+      created: 1791682672766
+      modified: 1791682697741
+      sortKey: -1789303918555.125
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/meal"
+        name: Find-All
+        meta:
+          id: req_6ab85ab341fd4e0ea7a0bfa75719a4c0
+          created: 1791682672766
+          modified: 1791682716010
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921230
+        method: GET
+        parameters:
+          - name: filter
+            value: '{ "where": { "name": "admin" } }'
+            description: ""
+            disabled: true
+          - name: filter
+            value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
+            description: ""
+            disabled: true
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/meal/f4d1166b-3dc9-4c7d-86c9-655e239f7ad7"
+        name: Update
+        meta:
+          id: req_90a78f53f21043d48cc4275d4415ae64
+          created: 1791682672766
+          modified: 1791683216142
+          isPrivate: false
+          description: ""
+          sortKey: -1789303931776.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Refeição 3",
+            	"observation": "Observação da Refeição Alterada",
+            	"active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/meal/f4d1166b-3dc9-4c7d-86c9-655e239f7ad7"
+        name: Find-By-Id
+        meta:
+          id: req_9c3f1b6baa214de49395cc4bdec68a38
+          created: 1791682672766
+          modified: 1791683240684
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921180
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/meal/f4d1166b-3dc9-4c7d-86c9-655e239f7ad7"
+        name: Delete
+        meta:
+          id: req_bc3b12fad380467b9ebc560819278605
+          created: 1791682672766
+          modified: 1791683261383
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921130
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/meal"
+        name: Create
+        meta:
+          id: req_fdb8668416404677bd7cdd1c2832741e
+          created: 1791682672766
+          modified: 1791683187410
+          isPrivate: false
+          description: ""
+          sortKey: -1789303942323
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Refeição 3",
+            	"observation": "Observação da Refeição",
+            	"active": true,
+            	"dietId": "5f3514e6-6b69-46a4-bfa8-e997dd5ffd8e"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Food
+    meta:
+      id: fld_287aacc9c55048818144aad72f383c8c
+      created: 1791684357927
+      modified: 1791684395535
+      sortKey: -1789303918556.6875
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/food/b9c71fa5-86b1-4f87-ba30-249bb67f102d"
+        name: Find-By-Id
+        meta:
+          id: req_2402dd58f3994a7b97fd29bbe1ae5158
+          created: 1791684357927
+          modified: 1791684626924
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921180
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food"
+        name: Find-All
+        meta:
+          id: req_320bf3fdf9dc4e3e95bbc4e8734f5bfd
+          created: 1791684357927
+          modified: 1791684606238
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921230
+        method: GET
+        parameters:
+          - name: filter
+            value: '{ "where": { "name": "admin" } }'
+            description: ""
+            disabled: true
+          - name: filter
+            value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
+            description: ""
+            disabled: true
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food/1fa76be2-859d-4ab0-96e4-cbaffa42cffe"
+        name: Update
+        meta:
+          id: req_7f18449521a142e4809d016056353bf8
+          created: 1791684357927
+          modified: 1791684601560
+          isPrivate: false
+          description: ""
+          sortKey: -1789303931776.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Alimento 1 alterado",
+            	"quantity": 1,
+            	"weight": 100,
+            	"protein": 20,
+            	"fat": 15,
+            	"carb": 65,
+            	"kcal": 120,
+            	"active": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food"
+        name: Create
+        meta:
+          id: req_a30adc566e5e42b7b45ce9d57eecdbdc
+          created: 1791684357927
+          modified: 1791684584033
+          isPrivate: false
+          description: ""
+          sortKey: -1789303942323
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Alimento 4",
+            	"quantity": 1,
+            	"weight": 100,
+            	"protein": 20,
+            	"fat": 15,
+            	"carb": 65,
+            	"kcal": 120,
+            	"active": true,
+            	"mealId": "22c95c89-c672-49e1-8122-fea4a98efcd1"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/food/1fa76be2-859d-4ab0-96e4-cbaffa42cffe"
+        name: Delete
+        meta:
+          id: req_da86980ed5b842f982cc6b7cd1ca8f85
+          created: 1791684357927
+          modified: 1791684642516
+          isPrivate: false
+          description: ""
+          sortKey: -1789303921130
+        method: DELETE
         settings:
           renderRequestBody: true
           encodeUrl: true
