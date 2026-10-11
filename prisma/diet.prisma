@@ -17,4 +17,6 @@ model Diet {
   // Relations
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id])
+
+  meals Meal[]
 }

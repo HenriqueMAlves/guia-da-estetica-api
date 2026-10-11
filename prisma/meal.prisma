@@ -1,0 +1,16 @@
+model Meal {
+  id          String   @id @default(uuid())
+  name        String
+  proteins    Int
+  fats        Int
+  carbs       Int
+  kcal        Int
+  observation String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  dietId String @map("diet_id")
+  diet   Diet   @relation(fields: [dietId], references: [id])
+}
