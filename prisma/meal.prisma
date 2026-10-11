@@ -9,4 +9,6 @@ model Meal {
   // Relations
   dietId String @map("diet_id")
   diet   Diet   @relation(fields: [dietId], references: [id], onDelete: Cascade)
+
+  foods Food[]
 }

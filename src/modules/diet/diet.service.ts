@@ -13,8 +13,11 @@ export class DietService extends GenericService<Prisma.DietDelegate, Prisma.Diet
         const filter = {
             ...query,
             include: { 
-                meals: true,
-                // food: true,
+                meals: {
+                    include: {
+                        foods: true,
+                    },
+                },
             },
         };
 
@@ -25,8 +28,11 @@ export class DietService extends GenericService<Prisma.DietDelegate, Prisma.Diet
         const filter = {
             ...query,
             include: { 
-                meals: true,
-                // food: true,
+                meals: {
+                    include: {
+                        foods: true,
+                    },
+                },
             },
         };
 
