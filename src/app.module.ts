@@ -9,6 +9,10 @@ import { DietModule } from './modules/diet/diet.module.js';
 import { MealModule } from './modules/meal/meal.module.js';
 import { FoodModule } from './modules/food/food.module.js';
 import { BodyMetricsModule } from './modules/body-metrics/body-metrics.module.js';
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard.js';
+import { APP_GUARD } from '@nestjs/core/constants.js';
 
 @Module({
   imports: [
@@ -20,8 +24,13 @@ import { BodyMetricsModule } from './modules/body-metrics/body-metrics.module.js
     MealModule,
     FoodModule,
     BodyMetricsModule,
+    ConfigModule.forRoot({isGlobal: true}),
+    AuthModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService, 
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+  ],
 })
 export class AppModule {}
