@@ -20,7 +20,7 @@ collection:
         meta:
           id: req_155b8e593b394b9a9bbadfabc45f5137
           created: 1789302818392
-          modified: 1791658584079
+          modified: 1792248897985
           isPrivate: false
           description: ""
           sortKey: -1789303921230
@@ -34,6 +34,9 @@ collection:
             value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
             description: ""
             disabled: true
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -47,7 +50,7 @@ collection:
         meta:
           id: req_56ba2e3c63c04fa2a43b76e5fdd90732
           created: 1789303942323
-          modified: 1791658557859
+          modified: 1792249226030
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -64,6 +67,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -77,11 +83,14 @@ collection:
         meta:
           id: req_50e6e3ba3d204486970183ea8e151ca6
           created: 1789304339368
-          modified: 1791634857038
+          modified: 1792249240767
           isPrivate: false
           description: ""
           sortKey: -1789303921180
         method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -90,16 +99,20 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/user/18b1bf60-ba6c-4c0f-9826-33ca0048ab7a"
+      - url: "{{ _.base_url }}/user/f529cefc-dfa4-469b-812c-3fc938bb7eae"
         name: Delete
         meta:
           id: req_526d3a65ac04469e90a60b20ffa81572
           created: 1789305327458
-          modified: 1791634791679
+          modified: 1792249262606
           isPrivate: false
           description: ""
           sortKey: -1789303921130
         method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+          prefix: ""
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -113,7 +126,7 @@ collection:
         meta:
           id: req_3d6e9f0d1dd0492f9c36523f27da0e80
           created: 1789305395290
-          modified: 1791634874969
+          modified: 1792249232311
           isPrivate: false
           description: ""
           sortKey: -1789303931776.5
@@ -129,6 +142,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -150,11 +166,14 @@ collection:
         meta:
           id: req_0aefd3ed67464f298108e2ce2e19a747
           created: 1791666273281
-          modified: 1791666820560
+          modified: 1792249152367
           isPrivate: false
           description: ""
           sortKey: -1789303921130
         method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -168,7 +187,7 @@ collection:
         meta:
           id: req_1d88b415f0bb46f495dd053f2966ea63
           created: 1791666273281
-          modified: 1791666296351
+          modified: 1792249139795
           isPrivate: false
           description: ""
           sortKey: -1789303921230
@@ -182,6 +201,10 @@ collection:
             value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
             description: ""
             disabled: true
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+          prefix: ""
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -195,7 +218,7 @@ collection:
         meta:
           id: req_22118118a7f9408283f1366885e17093
           created: 1791666273281
-          modified: 1791682480683
+          modified: 1792249126939
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -216,6 +239,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -229,7 +255,7 @@ collection:
         meta:
           id: req_d3dab0f4d6ec448a8de6e493abdf49b1
           created: 1791666273281
-          modified: 1791666759096
+          modified: 1792249132382
           isPrivate: false
           description: ""
           sortKey: -1789303931776.5
@@ -249,6 +275,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -262,11 +291,14 @@ collection:
         meta:
           id: req_d62cdadac6b64ca3b10562c90075169d
           created: 1791666273281
-          modified: 1791666745862
+          modified: 1792249145819
           isPrivate: false
           description: ""
           sortKey: -1789303921180
         method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -288,11 +320,14 @@ collection:
         meta:
           id: req_0f04bdd9436f46a8bf8025dbc969ee6b
           created: 1791669244382
-          modified: 1791669937591
+          modified: 1792249054751
           isPrivate: false
           description: ""
           sortKey: -1789303921180
         method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -306,7 +341,7 @@ collection:
         meta:
           id: req_7de9f32ca9184d56a104d564706dd556
           created: 1791669244382
-          modified: 1791669319220
+          modified: 1792249048595
           isPrivate: false
           description: ""
           sortKey: -1789303921230
@@ -320,6 +355,9 @@ collection:
             value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
             description: ""
             disabled: true
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -333,7 +371,7 @@ collection:
         meta:
           id: req_9d994d8effc04f53b99cbd8a55bfadcf
           created: 1791669244382
-          modified: 1791682465726
+          modified: 1792249031470
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -351,6 +389,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -364,11 +405,14 @@ collection:
         meta:
           id: req_d4375877448049cbba917a75051478e5
           created: 1791669244382
-          modified: 1791682496425
+          modified: 1792249061876
           isPrivate: false
           description: ""
           sortKey: -1789303921130
         method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -382,7 +426,7 @@ collection:
         meta:
           id: req_eb0887a47c924befbc6543643904d35c
           created: 1791669244382
-          modified: 1791669990576
+          modified: 1792249042121
           isPrivate: false
           description: ""
           sortKey: -1789303931776.5
@@ -399,6 +443,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -420,11 +467,14 @@ collection:
         meta:
           id: req_3d385ae64588434fa70e9942c8f39d35
           created: 1791680874987
-          modified: 1791681153956
+          modified: 1792249117108
           isPrivate: false
           description: ""
           sortKey: -1789303921130
         method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -438,7 +488,7 @@ collection:
         meta:
           id: req_516fda56112b4c01a0b3bc0f3b0bd8e6
           created: 1791680874987
-          modified: 1791680893543
+          modified: 1792249104479
           isPrivate: false
           description: ""
           sortKey: -1789303921230
@@ -452,6 +502,10 @@ collection:
             value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
             description: ""
             disabled: true
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+          prefix: ""
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -465,11 +519,14 @@ collection:
         meta:
           id: req_64aaab185bed477ba2406aba63d410bb
           created: 1791680874987
-          modified: 1791681146933
+          modified: 1792249110411
           isPrivate: false
           description: ""
           sortKey: -1789303921180
         method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -483,7 +540,7 @@ collection:
         meta:
           id: req_6e01de14267340e1a9071de3c35f3fae
           created: 1791680874987
-          modified: 1791681087942
+          modified: 1792249094145
           isPrivate: false
           description: ""
           sortKey: -1789303931776.5
@@ -501,6 +558,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -514,7 +574,7 @@ collection:
         meta:
           id: req_b1d01360be6b431881f50ab2bf14498b
           created: 1791680874987
-          modified: 1791681322759
+          modified: 1792249084258
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -533,6 +593,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -554,7 +617,7 @@ collection:
         meta:
           id: req_6ab85ab341fd4e0ea7a0bfa75719a4c0
           created: 1791682672766
-          modified: 1791682716010
+          modified: 1792249206467
           isPrivate: false
           description: ""
           sortKey: -1789303921230
@@ -568,6 +631,9 @@ collection:
             value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
             description: ""
             disabled: true
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -581,7 +647,7 @@ collection:
         meta:
           id: req_90a78f53f21043d48cc4275d4415ae64
           created: 1791682672766
-          modified: 1791683216142
+          modified: 1792249200660
           isPrivate: false
           description: ""
           sortKey: -1789303931776.5
@@ -597,6 +663,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -610,11 +679,14 @@ collection:
         meta:
           id: req_9c3f1b6baa214de49395cc4bdec68a38
           created: 1791682672766
-          modified: 1791683240684
+          modified: 1792249212750
           isPrivate: false
           description: ""
           sortKey: -1789303921180
         method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -628,11 +700,14 @@ collection:
         meta:
           id: req_bc3b12fad380467b9ebc560819278605
           created: 1791682672766
-          modified: 1791683261383
+          modified: 1792249219864
           isPrivate: false
           description: ""
           sortKey: -1789303921130
         method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -646,7 +721,7 @@ collection:
         meta:
           id: req_fdb8668416404677bd7cdd1c2832741e
           created: 1791682672766
-          modified: 1791683187410
+          modified: 1792249195003
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -663,6 +738,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -684,11 +762,14 @@ collection:
         meta:
           id: req_2402dd58f3994a7b97fd29bbe1ae5158
           created: 1791684357927
-          modified: 1791684626924
+          modified: 1792249177709
           isPrivate: false
           description: ""
           sortKey: -1789303921180
         method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -702,7 +783,7 @@ collection:
         meta:
           id: req_320bf3fdf9dc4e3e95bbc4e8734f5bfd
           created: 1791684357927
-          modified: 1791684606238
+          modified: 1792249170534
           isPrivate: false
           description: ""
           sortKey: -1789303921230
@@ -716,6 +797,9 @@ collection:
             value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
             description: ""
             disabled: true
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -729,7 +813,7 @@ collection:
         meta:
           id: req_7f18449521a142e4809d016056353bf8
           created: 1791684357927
-          modified: 1791684601560
+          modified: 1792249165048
           isPrivate: false
           description: ""
           sortKey: -1789303931776.5
@@ -750,6 +834,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -763,7 +850,7 @@ collection:
         meta:
           id: req_a30adc566e5e42b7b45ce9d57eecdbdc
           created: 1791684357927
-          modified: 1791684584033
+          modified: 1792249159645
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -785,6 +872,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -798,11 +888,14 @@ collection:
         meta:
           id: req_da86980ed5b842f982cc6b7cd1ca8f85
           created: 1791684357927
-          modified: 1791684642516
+          modified: 1792249186984
           isPrivate: false
           description: ""
           sortKey: -1789303921130
         method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -824,11 +917,14 @@ collection:
         meta:
           id: req_0647daeb40014d0baf1160257a2e8b11
           created: 1791719656038
-          modified: 1791720017882
+          modified: 1792249020699
           isPrivate: false
           description: ""
           sortKey: -1789303921130
         method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -842,11 +938,15 @@ collection:
         meta:
           id: req_7916579e19334958a24e05034d76b555
           created: 1791719656038
-          modified: 1791719725446
+          modified: 1792249012336
           isPrivate: false
           description: ""
           sortKey: -1789303921180
         method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+          prefix: ""
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -860,7 +960,7 @@ collection:
         meta:
           id: req_c27f7ade286948e89ffcf02b56009fac
           created: 1791719656038
-          modified: 1791719903194
+          modified: 1792248992364
           isPrivate: false
           description: ""
           sortKey: -1789303942323
@@ -881,6 +981,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -894,7 +997,7 @@ collection:
         meta:
           id: req_cd8e06d741304aedaeb772f8c3835aab
           created: 1791719656038
-          modified: 1791720188709
+          modified: 1792248998656
           isPrivate: false
           description: ""
           sortKey: -1789303931776.5
@@ -915,6 +1018,9 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -928,7 +1034,7 @@ collection:
         meta:
           id: req_f1785af2850746259cbb47c8bac85560
           created: 1791719656038
-          modified: 1791719992190
+          modified: 1792248801866
           isPrivate: false
           description: ""
           sortKey: -1789303921230
@@ -942,6 +1048,10 @@ collection:
             value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
             description: ""
             disabled: true
+        authentication:
+          type: bearer
+          disabled: false
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -956,7 +1066,7 @@ collection:
         meta:
           id: req_29f619dd78fc4413be46ee6bb5470406
           created: 1791719967670
-          modified: 1791719998326
+          modified: 1792249006674
           isPrivate: false
           description: ""
           sortKey: -1789303921205
@@ -970,6 +1080,96 @@ collection:
             value: '{ "where": { "name": { "contains": "teste", "mode": "insensitive" } } }'
             description: ""
             disabled: true
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Login
+    meta:
+      id: fld_3a44d26ad69c4292b346398ad5df1b6d
+      created: 1792248372318
+      modified: 1792248372318
+      sortKey: -1792248372318
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/auth/login"
+        name: Login
+        meta:
+          id: req_312728e0b29942b5bb4f897f2b460eba
+          created: 1792248377612
+          modified: 1792248816563
+          isPrivate: false
+          description: ""
+          sortKey: -1792248377612
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"email": "admin@email.com",
+            	"password": "admin"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/register"
+        name: Register
+        meta:
+          id: req_cf7b6a28b22e4a5cb0a5c42da6a7f460
+          created: 1792248811873
+          modified: 1792248931321
+          isPrivate: false
+          description: ""
+          sortKey: -1792248811873
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "teste4",
+            	"email": "teste4@email.com",
+            	"password": "teste4#12345"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/me"
+        name: Me
+        meta:
+          id: req_b66f1bd05a5041918eb5b9a037128ed4
+          created: 1792248918840
+          modified: 1792248972872
+          isPrivate: false
+          description: ""
+          sortKey: -1792248918840
+        method: GET
+        authentication:
+          type: bearer
+          disabled: false
+          token: "{{ _.token }}"
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -996,9 +1196,11 @@ environments:
       meta:
         id: env_434135640bfc40649e8faafd28fb1be2
         created: 1789303821789
-        modified: 1789303868052
+        modified: 1792248771617
         isPrivate: true
         sortKey: 1789303821789
       data:
         base_url: http://localhost:3000
+        token: "{% response 'body', 'req_312728e0b29942b5bb4f897f2b460eba',
+          'b64::JC5kYXRhLmFjY2Vzc1Rva2Vu::46b', 'always', 60 %}"
       color: "#4dff00"
