@@ -1,0 +1,17 @@
+model Food {
+  id          String   @id @default(uuid())
+  name        String
+  quantity    Float
+  weight      Float
+  protein     Float
+  fat         Float
+  carb        Float
+  kcal        Float
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  mealId String @map("meal_id")
+  meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
+}
