@@ -6,23 +6,23 @@ import { LoginRequest, RegisterRequest } from './types.js';
 
 @Controller('auth')
 export class AuthController {
-    constructor(private readonly auth: AuthService) { }
+  constructor(private readonly auth: AuthService) {}
 
-    @Public()
-    @Post('register')
-    register(@Body() dto: RegisterRequest) {
-        return this.auth.register(dto);
-    }
+  @Public()
+  @Post('register')
+  register(@Body() dto: RegisterRequest) {
+    return this.auth.register(dto);
+  }
 
-    @Public()
-    @Post('login')
-    @HttpCode(200)
-    login(@Body() dto: LoginRequest) {
-        return this.auth.login(dto);
-    }
+  @Public()
+  @Post('login')
+  @HttpCode(200)
+  login(@Body() dto: LoginRequest) {
+    return this.auth.login(dto);
+  }
 
-    @Get('me')
-    me(@Req() req: Express.Request & { user: unknown }) {
-        return req.user;
-    }
+  @Get('me')
+  me(@Req() req: Express.Request & { user: unknown }) {
+    return this.auth.me(req.user);
+  }
 }
