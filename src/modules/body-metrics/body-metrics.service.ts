@@ -9,6 +9,16 @@ export class BodyMetricsService extends GenericService<Prisma.BodyMetricsDelegat
         super((prisma as any).bodyMetrics ?? (prisma as any).prisma?.bodyMetrics);
     }
 
+    protected override readonly writableFields = ['age', 'height', 'weight', 'gender', 'waist', 'neck', 'hip'];
+
+    protected override ownedBy(userId: string) {
+        return { userId };
+    }
+
+    protected override connectParent(userId: string) {
+        return { user: { connect: { id: userId } } };
+    }
+
     async findUserAverage(userId: string) {
         try {
             const lastRecord = await this.prisma.bodyMetrics.findFirst({

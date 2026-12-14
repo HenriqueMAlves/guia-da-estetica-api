@@ -15,6 +15,8 @@ const mockService: any = {
     remove: jest.fn(),
 };
 
+const userId = 'uuid-user';
+
 describe('GenericController', () => {
     let controller: TestController;
 
@@ -28,8 +30,8 @@ describe('GenericController', () => {
             const dto = { name: 'test' };
             mockService.create.mockResolvedValue({ status: 'success', data: { id: '1', ...dto } });
 
-            const result = await controller.create(dto);
-            expect(mockService.create).toHaveBeenCalledWith(dto);
+            const result = await controller.create(userId, dto);
+            expect(mockService.create).toHaveBeenCalledWith(userId, dto);
             expect(result).toEqual({ status: 'success', data: { id: '1', ...dto } });
         });
     });
@@ -39,8 +41,8 @@ describe('GenericController', () => {
             const filter = JSON.stringify({ where: { active: true } });
             mockService.findAll.mockResolvedValue({ status: 'success', data: [] });
             
-            const result = await controller.findAll(filter);
-            expect(mockService.findAll).toHaveBeenCalledWith({
+            const result = await controller.findAll(userId, filter);
+            expect(mockService.findAll).toHaveBeenCalledWith(userId, {
                 where: { active: true },
             });
             expect(result).toEqual({ status: 'success', data: [] });
@@ -49,8 +51,8 @@ describe('GenericController', () => {
         it('should pass an empty object if the filter is omitted', async () => {
             mockService.findAll.mockResolvedValue({ status: 'success', data: [] });
             
-            const result = await controller.findAll();
-            expect(mockService.findAll).toHaveBeenCalledWith({});
+            const result = await controller.findAll(userId);
+            expect(mockService.findAll).toHaveBeenCalledWith(userId, {});
             expect(result).toEqual({ status: 'success', data: [] });
         });
     });
@@ -60,8 +62,8 @@ describe('GenericController', () => {
             const id = 'uuid';
             mockService.findOne.mockResolvedValue({ status: 'success', data: { id } });
 
-            const result = await controller.findOne(id);
-            expect(mockService.findOne).toHaveBeenCalledWith(id);
+            const result = await controller.findOne(userId, id);
+            expect(mockService.findOne).toHaveBeenCalledWith(userId, id);
             expect(result).toEqual({ status: 'success', data: { id } });
         });
     });
@@ -72,8 +74,8 @@ describe('GenericController', () => {
             const dto = { name: 'updated' };
             mockService.update.mockResolvedValue({ status: 'success', data: { id, ...dto } });
             
-            const result = await controller.update(id, dto);
-            expect(mockService.update).toHaveBeenCalledWith(id, dto);
+            const result = await controller.update(userId, id, dto);
+            expect(mockService.update).toHaveBeenCalledWith(userId, id, dto);
             expect(result).toEqual({ status: 'success', data: { id, ...dto } });
         });
     });
@@ -83,8 +85,8 @@ describe('GenericController', () => {
             const id = 'uuid';
             mockService.remove.mockResolvedValue({ status: 'success' });
             
-            const result = await controller.remove(id);
-            expect(mockService.remove).toHaveBeenCalledWith(id);
+            const result = await controller.remove(userId, id);
+            expect(mockService.remove).toHaveBeenCalledWith(userId, id);
             expect(result).toEqual({ status: 'success' });
         });
     });

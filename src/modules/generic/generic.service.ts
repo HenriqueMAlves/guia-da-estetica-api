@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { BadRequestException, HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import type { IFindManyArgs, IModelDelegate, IStandardResponse } from './types.js';
 
@@ -6,32 +6,36 @@ import type { IFindManyArgs, IModelDelegate, IStandardResponse } from './types.j
 export abstract class GenericService<T, CreateDto, UpdateDto> {
   constructor(private readonly model: IModelDelegate) { }
 
-  async create(data: CreateDto) {
+  /** Fields the client may write. Anything else in the body, such as relations and owner ids, is ignored. */
+  protected abstract readonly writableFields: readonly string[];
+
+  /** Condition that limits a query to the records that belong to the user. */
+  protected abstract ownedBy(userId: string): Record<string, unknown>;
+
+  /** Links a new record to its parent. Prisma rejects it if the parent does not belong to the user. */
+  protected abstract connectParent(userId: string, data: CreateDto): Record<string, unknown>;
+
+  async create(userId: string, data: CreateDto) {
     try {
-      const created = await this.model.create({ data });
+      const created = await this.model.create({
+        data: {
+          ...this.pickWritable(data),
+          ...this.connectParent(userId, data),
+        },
+      });
       return this.buildSuccessResponse<T>(created as T);
     } catch (error) {
       this.buildErrorResponse(error);
     }
   }
 
-  async findAll(query?: Record<string, any>) {
+  async findAll(userId: string, query?: Record<string, any>) {
     try {
+      this.rejectPasswordInFilter(query);
       const options = this.buildOptions(query);
-      const data = await this.model.findMany(options);
-      return this.buildSuccessResponse<T>(data as T);
-    } catch (error) {
-      this.buildErrorResponse(error);
-    }
-  }
-
-  async findOne(id: string, options?: IFindManyArgs) {
-    try {
-      const data = await this.model.findUnique({
+      const data = await this.model.findMany({
         ...options,
-        where: {
-          id,
-        },
+        where: { AND: [this.ownedBy(userId), options.where ?? {}] },
       });
       return this.buildSuccessResponse<T>(data as T);
     } catch (error) {
@@ -39,13 +43,25 @@ export abstract class GenericService<T, CreateDto, UpdateDto> {
     }
   }
 
-  async update(id: string, data: UpdateDto) {
+  async findOne(userId: string, id: string, options?: IFindManyArgs) {
+    try {
+      const data = await this.model.findUnique({
+        ...options,
+        where: this.ownedRecord(userId, id),
+      });
+      if (!data) throw new NotFoundException();
+
+      return this.buildSuccessResponse<T>(data as T);
+    } catch (error) {
+      this.buildErrorResponse(error);
+    }
+  }
+
+  async update(userId: string, id: string, data: UpdateDto) {
     try {
       const updated = await this.model.update({
-        data: data,
-        where: {
-          id,
-        },
+        data: this.pickWritable(data),
+        where: this.ownedRecord(userId, id),
       });
       return this.buildSuccessResponse<T>(updated as T);
     } catch (error) {
@@ -53,16 +69,33 @@ export abstract class GenericService<T, CreateDto, UpdateDto> {
     }
   }
 
-  async remove(id: string) {
+  async remove(userId: string, id: string) {
     try {
       const data = await this.model.delete({
-        where: {
-          id,
-        },
+        where: this.ownedRecord(userId, id),
       });
       return this.buildSuccessResponse<T>(data as T);
     } catch (error) {
       this.buildErrorResponse(error);
+    }
+  }
+
+  private ownedRecord(userId: string, id: string) {
+    return { id, AND: this.ownedBy(userId) };
+  }
+
+  private pickWritable(data: CreateDto | UpdateDto): Record<string, unknown> {
+    return Object.fromEntries(
+      Object.entries(data ?? {}).filter(([field]) => this.writableFields.includes(field)),
+    );
+  }
+
+  private rejectPasswordInFilter(value: unknown): void {
+    if (!value || typeof value !== 'object') return;
+
+    for (const [key, child] of Object.entries(value)) {
+      if (key === 'password') throw new BadRequestException('Filtering by password is not allowed');
+      this.rejectPasswordInFilter(child);
     }
   }
 
@@ -102,9 +135,15 @@ export abstract class GenericService<T, CreateDto, UpdateDto> {
   }
 
   protected buildErrorResponse(error: any): HttpException {
-    const message = error?.message || String(error);
+    // P2025: Prisma found no record, either because it does not exist or because it belongs to someone else
+    const isNotFound = error instanceof NotFoundException || error?.code === 'P2025';
+    const message = isNotFound ? 'Record not found' : error?.message || String(error);
     const isInternal = message.includes('database') || message.includes('server');
-    const code = isInternal ? HttpStatus.INTERNAL_SERVER_ERROR : HttpStatus.BAD_REQUEST;
+    const code = isNotFound
+      ? HttpStatus.NOT_FOUND
+      : isInternal
+        ? HttpStatus.INTERNAL_SERVER_ERROR
+        : HttpStatus.BAD_REQUEST;
 
     const errorBody = {
       status: 'error',
