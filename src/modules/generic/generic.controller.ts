@@ -1,9 +1,19 @@
-import { Get, Post, Body, Patch, Param, Delete, Query, ParseUUIDPipe } from '@nestjs/common';
+import {
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Query,
+  ParseUUIDPipe,
+} from '@nestjs/common';
 import { GenericService } from './generic.service.js';
-import { Prisma } from '../../generated/prisma/client.js';
 
 export abstract class GenericController<CreateDto, UpdateDto> {
-  constructor(private readonly service: GenericService<any, CreateDto, UpdateDto>) { }
+  constructor(
+    private readonly service: GenericService<any, CreateDto, UpdateDto>,
+  ) {}
 
   @Post()
   create(@Body() data: CreateDto) {
@@ -15,7 +25,6 @@ export abstract class GenericController<CreateDto, UpdateDto> {
     const query = filter ? (JSON.parse(filter) as Record<string, unknown>) : {};
     return this.service.findAll(query);
   }
-
 
   @Get(':id')
   findOne(@Param('id', ParseUUIDPipe) id: string) {
