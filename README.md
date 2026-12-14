@@ -113,22 +113,26 @@ The API connects to the database named `DB_NAME-DB_ENV`, which is `guia-estetica
 
 All routes require an `Authorization: Bearer <token>` header, except `POST /auth/register` and `POST /auth/login`.
 
+The API identifies the user by the token, and each user can only access their own data. A record that belongs to someone else returns `404`, as if it did not exist. Owner ids sent by the client, such as `userId`, are ignored.
+
 | Route | Description |
 | --- | --- |
 | `POST /auth/register` | Create an account |
 | `POST /auth/login` | Log in and receive an access token |
 | `GET /auth/me` | Get the authenticated user |
-| `GET /body-metrics/user-average/:userId` | Get averages for the 7 days up to the latest record |
+| `GET /body-metrics/user-average` | Get your averages for the 7 days up to the latest record |
 
 These resources share the same CRUD routes: `/user`, `/daily-workout`, `/exercise`, `/diet`, `/meal`, `/food` and `/body-metrics`.
 
 | Route | Description |
 | --- | --- |
-| `GET /<resource>` | List records |
+| `GET /<resource>` | List your records |
 | `GET /<resource>/:id` | Get one record |
 | `POST /<resource>` | Create a record |
 | `PATCH /<resource>/:id` | Update a record |
 | `DELETE /<resource>/:id` | Delete a record |
+
+To create an exercise, meal or food, send the id of its parent: `workoutId`, `dietId` or `mealId`. The parent must be yours.
 
 ### Filtering
 
@@ -137,6 +141,8 @@ List routes accept an optional `filter` query parameter: URL-encoded JSON with P
 ```text
 GET /diet?filter={"where":{"active":true},"include":{"meals":true}}
 ```
+
+Filters that mention `password` are rejected.
 
 ### Response format
 
