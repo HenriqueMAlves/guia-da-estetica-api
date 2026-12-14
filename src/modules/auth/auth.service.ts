@@ -23,6 +23,17 @@ export class AuthService extends GenericService<
     super(prisma.user);
   }
 
+  // Only the shared helpers are used here; accounts are edited through UserService
+  protected override readonly writableFields = [];
+
+  protected override ownedBy(userId: string) {
+    return { id: userId };
+  }
+
+  protected override connectParent() {
+    return {};
+  }
+
   async register(registerData: RegisterRequest) {
     try {
       const exists = await this.prisma.user.findUnique({
@@ -48,6 +59,7 @@ export class AuthService extends GenericService<
     try {
       const user = await this.prisma.user.findUnique({
         where: { email: loginData.email },
+        omit: { password: false },
       });
       const valid = user
         ? await bcrypt.compare(loginData.password, user.password)

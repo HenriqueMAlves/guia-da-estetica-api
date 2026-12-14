@@ -1,114 +1,194 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Guia da Estética API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+[![CI](https://github.com/HenriqueMAlves/guia-da-estetica-api/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/HenriqueMAlves/guia-da-estetica-api/actions/workflows/ci.yml)
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+REST API for Guia da Estética, a fitness tracker that keeps workouts, diet and body measurements in one place.
 
-## Description
+It handles user accounts and stores each user's training sheets, diets and measurement history. The web client lives in [guia-da-estetica-app](https://github.com/HenriqueMAlves/guia-da-estetica-app).
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Features
 
-## Project setup
+- **Authentication:** sign-up and login with JWT; passwords are hashed with bcrypt.
+- **Workouts:** training sheets by weekday, each with its exercises, sets, reps and rest time.
+- **Diets:** surplus, deficit or maintenance goals, split into meals and foods with calories and macros.
+- **Body metrics:** measurement history, 7-day averages and body fat estimated with the U.S. Navy formula.
+
+## Tech stack
+
+- [NestJS 12](https://nestjs.com/) and TypeScript
+- [Prisma 7](https://www.prisma.io/) with PostgreSQL 16
+- Passport (JWT) and bcrypt
+- Jest and oxlint
+- Docker Compose for the local database
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 24 and npm
+- [Docker](https://www.docker.com/) with Docker Compose
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/HenriqueMAlves/guia-da-estetica-api.git
+   cd guia-da-estetica-api
+   ```
+
+2. Create your environment file. The default values match the local database:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Start the database:
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Install the dependencies, generate the Prisma client and apply the migrations:
+
+   ```bash
+   npm ci
+   npm run db:generate
+   npx prisma migrate deploy
+   ```
+
+5. Start the API:
+
+   ```bash
+   npm run start:dev
+   ```
+
+The API runs at <http://localhost:3000>.
+
+### First requests
+
+Create a user. The password needs at least 8 characters:
 
 ```bash
-$ npm install
+curl -X POST http://localhost:3000/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Jane Doe", "email": "jane@example.com", "password": "change-me-123"}'
 ```
 
-## Compile and run the project
+Log in to receive an `accessToken`:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "jane@example.com", "password": "change-me-123"}'
 ```
 
-## Run tests
+Send the token in the other requests:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+curl http://localhost:3000/auth/me -H "Authorization: Bearer <accessToken>"
 ```
 
-## Deployment
+On Windows, run these commands in Git Bash.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## Environment variables
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+| Variable | Description | Example |
+| --- | --- | --- |
+| `PORT` | Port the API listens on (optional, defaults to `3000`) | `3000` |
+| `APP_HOST` | Web app URL allowed by CORS | `http://localhost:3001` |
+| `BCRYPT_SALT_ROUNDS` | Password hashing cost; use `12` in production | `5` |
+| `DB_USER` | Database user | `root` |
+| `DB_PASSWORD` | Database password | `root` |
+| `DB_HOST` | Database host | `localhost` |
+| `DB_PORT` | Database port | `5432` |
+| `DB_NAME` | First part of the database name | `guia-estetica` |
+| `DB_ENV` | Suffix of the database name | `dev` |
+| `JWT_SECRET` | Secret used to sign tokens; use a strong, private value in production | `SECRET` |
+| `JWT_EXPIRES_IN` | Token lifetime | `3d` |
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+The API connects to the database named `DB_NAME-DB_ENV`, which is `guia-estetica-dev` by default.
+
+## API reference
+
+All routes require an `Authorization: Bearer <token>` header, except `POST /auth/register` and `POST /auth/login`.
+
+The API identifies the user by the token, and each user can only access their own data. A record that belongs to someone else returns `404`, as if it did not exist. Owner ids sent by the client, such as `userId`, are ignored.
+
+| Route | Description |
+| --- | --- |
+| `POST /auth/register` | Create an account |
+| `POST /auth/login` | Log in and receive an access token |
+| `GET /auth/me` | Get the authenticated user |
+| `GET /body-metrics/user-average` | Get your averages for the 7 days up to the latest record |
+
+These resources share the same CRUD routes: `/user`, `/daily-workout`, `/exercise`, `/diet`, `/meal`, `/food` and `/body-metrics`.
+
+| Route | Description |
+| --- | --- |
+| `GET /<resource>` | List your records |
+| `GET /<resource>/:id` | Get one record |
+| `POST /<resource>` | Create a record |
+| `PATCH /<resource>/:id` | Update a record |
+| `DELETE /<resource>/:id` | Delete a record |
+
+To create an exercise, meal or food, send the id of its parent: `workoutId`, `dietId` or `mealId`. The parent must be yours.
+
+### Filtering
+
+List routes accept an optional `filter` query parameter: URL-encoded JSON with Prisma options such as `where`, `orderBy`, `include`, `take` and `skip`. For example, before encoding:
+
+```text
+GET /diet?filter={"where":{"active":true},"include":{"meals":true}}
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Filters that mention `password` are rejected.
 
-## Observability
+### Response format
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+Successful responses follow this structure:
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+```json
+{
+  "status": "success",
+  "data": {},
+  "message": "Request completed successfully",
+  "timestamp": "2026-01-01T12:00:00.000Z"
+}
+```
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+### Documentation files
 
-## Resources
+- [`docs/routes`](docs/routes): Insomnia collection with sample requests
+- [`docs/der-guia-estetica.drawio`](docs/der-guia-estetica.drawio): entity relationship diagram, which opens in [draw.io](https://app.diagrams.net/)
 
-Check out a few resources that may come in handy when working with NestJS:
+## Project structure
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observer](https://observer.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```text
+prisma/          # Database models and migrations
+src/
+├── database/    # Prisma connection
+├── modules/     # One folder per resource, plus auth
+│   └── generic/ # Base controller and service with the shared CRUD
+└── main.ts      # Entry point
+docs/            # Insomnia collection and database diagram
+```
 
-## Support
+## Scripts
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+| Command | Description |
+| --- | --- |
+| `npm run start:dev` | Start in watch mode |
+| `npm run build` | Build for production |
+| `npm run start:prod` | Run the production build |
+| `npm test` | Run unit tests |
+| `npm run test:cov` | Run unit tests with coverage |
+| `npm run lint` | Run the linter |
+| `npm run format` | Format the code with Prettier |
+| `npm run db:generate` | Generate the Prisma client |
+| `npm run db:migrate` | Create and apply migrations in development |
+| `npm run db:studio` | Open Prisma Studio to browse the database |
 
-## Stay in touch
+## Continuous integration
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+GitHub Actions runs the linter, unit tests and build on every pull request and on pushes to `develop` and `main`.

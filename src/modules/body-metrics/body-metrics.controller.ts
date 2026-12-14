@@ -1,5 +1,6 @@
-import { Controller, Get, Param, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.js';
+import { CurrentUserId } from '../auth/decorators/current-user-id.decorator.js';
 import { GenericController } from '../generic/generic.controller.js';
 import { BodyMetricsService } from './body-metrics.service.js';
 
@@ -9,8 +10,8 @@ export class BodyMetricsController extends GenericController<Prisma.BodyMetricsC
     super(bodyMetricsService);
   }
 
-  @Get('user-average/:userId')
-  findUserAverage(@Param('userId', ParseUUIDPipe) userId: string) {
+  @Get('user-average')
+  findUserAverage(@CurrentUserId() userId: string) {
     return this.bodyMetricsService.findUserAverage(userId);
   }
 

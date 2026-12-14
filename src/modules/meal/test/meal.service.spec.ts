@@ -20,6 +20,8 @@ const meal = {
     updatedAt: new Date(),
 }
 
+const userId = 'uuid-user';
+
 describe('MealService', () => {
     let service: MealService;
 
@@ -33,7 +35,7 @@ describe('MealService', () => {
             mockPrisma.meal.findMany.mockResolvedValue([meal]);
 
             const query = { where: { name: meal.name } };
-            const result = await service.findAll(query);
+            const result = await service.findAll(userId, query);
             expect(result?.data).toEqual([meal]); 
         });
     });
@@ -42,8 +44,28 @@ describe('MealService', () => {
         it('should find a meal by id', async () => {
             mockPrisma.meal.findUnique.mockResolvedValue(meal);
 
-            const result = await service.findOne(meal.id);
+            const result = await service.findOne(userId, meal.id);
             expect(result?.data).toEqual(meal); 
+        });
+    });
+
+    describe('ownership', () => {
+        it('should create the record under a parent owned by the user', async () => {
+            mockPrisma.meal.create.mockResolvedValue({});
+
+            await service.create(userId, { name: 'Test', dietId: 'uuid-parent' } as any);
+            expect(mockPrisma.meal.create).toHaveBeenCalledWith({
+                data: { name: 'Test', diet: { connect: { id: 'uuid-parent', userId } } },
+            });
+        });
+
+        it('should only delete a record owned by the user', async () => {
+            mockPrisma.meal.delete.mockResolvedValue({});
+
+            await service.remove(userId, 'uuid');
+            expect(mockPrisma.meal.delete).toHaveBeenCalledWith({
+                where: { id: 'uuid', AND: { diet: { userId } } },
+            });
         });
     });
 });

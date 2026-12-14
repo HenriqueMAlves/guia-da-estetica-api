@@ -78,7 +78,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/user/f8d9e520-ae5f-4395-8c79-482a24de680e"
+      - url: "{{ _.base_url }}/user/{{ _.user_id }}"
         name: Find-By-Id
         meta:
           id: req_50e6e3ba3d204486970183ea8e151ca6
@@ -106,7 +106,7 @@ collection:
           created: 1789305327458
           modified: 1792249262606
           isPrivate: false
-          description: ""
+          description: Only works with the id of the logged-in user, and deletes the account with all its data.
           sortKey: -1789303921130
         method: DELETE
         authentication:
@@ -121,7 +121,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/user/f8d9e520-ae5f-4395-8c79-482a24de680e"
+      - url: "{{ _.base_url }}/user/{{ _.user_id }}"
         name: Update
         meta:
           id: req_3d6e9f0d1dd0492f9c36523f27da0e80
@@ -135,9 +135,7 @@ collection:
           mimeType: application/json
           text: |-
             {
-            	"name": "teste-alterado",
-            	"email": "teste@email.com",
-            	"password": "teste"
+            	"name": "teste-alterado"
             }
         headers:
           - name: Content-Type
@@ -383,8 +381,7 @@ collection:
             	"title": "Teste",
             	"weekday": "qui",
             	"observation": "",
-            	"active": true,
-            	"userId": "1ae57c1e-630b-4371-b534-5967f88e7270"
+            	"active": true
             }
         headers:
           - name: Content-Type
@@ -587,8 +584,7 @@ collection:
             	"diet_goal": "DEFICIT",
             	"percent_goal": 15,
             	"observation": "Dieta Principal",
-            	"active": true,
-            	"userId": "1ae57c1e-630b-4371-b534-5967f88e7270"
+            	"active": true
             }
         headers:
           - name: Content-Type
@@ -975,8 +971,7 @@ collection:
               "gender": "MALE",
               "waist": 86,
               "neck": 36,
-              "hip": null,
-              "userId": "1ae57c1e-630b-4371-b534-5967f88e7270"
+              "hip": null
             }
         headers:
           - name: Content-Type
@@ -1012,8 +1007,7 @@ collection:
               "gender": "MALE",
               "waist": 86,
               "neck": 36,
-              "hip": null,
-              "userId": "1ae57c1e-630b-4371-b534-5967f88e7270"
+              "hip": null
             }
         headers:
           - name: Content-Type
@@ -1060,8 +1054,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url
-          }}/body-metrics/user-average/1ae57c1e-630b-4371-b534-5967f88e7270"
+      - url: "{{ _.base_url }}/body-metrics/user-average"
         name: Find-User-Average
         meta:
           id: req_29f619dd78fc4413be46ee6bb5470406
@@ -1203,4 +1196,6 @@ environments:
         base_url: http://localhost:3000
         token: "{% response 'body', 'req_312728e0b29942b5bb4f897f2b460eba',
           'b64::JC5kYXRhLmFjY2Vzc1Rva2Vu::46b', 'always', 60 %}"
+        user_id: "{% response 'body', 'req_b66f1bd05a5041918eb5b9a037128ed4',
+          'b64::JC5kYXRhLmlk::46b', 'always', 60 %}"
       color: "#4dff00"
