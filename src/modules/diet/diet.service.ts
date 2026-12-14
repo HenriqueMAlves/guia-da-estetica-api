@@ -9,22 +9,17 @@ export class DietService extends GenericService<Prisma.DietDelegate, Prisma.Diet
         super((prisma as any).diet ?? (prisma as any).prisma?.diet);
     }
 
-    override async findAll(query?: Record<string, any>) {
-        const filter = {
-            ...query,
-            include: { 
-                meals: {
-                    include: {
-                        foods: true,
-                    },
-                },
-            },
-        };
+    protected override readonly writableFields = ['title', 'diet_goal', 'percent_goal', 'observation', 'active'];
 
-        return await super.findAll(filter);
+    protected override ownedBy(userId: string) {
+        return { userId };
     }
 
-    override async findOne(id: string, query?: Record<string, any>) {
+    protected override connectParent(userId: string) {
+        return { user: { connect: { id: userId } } };
+    }
+
+    override async findAll(userId: string, query?: Record<string, any>) {
         const filter = {
             ...query,
             include: { 
@@ -36,6 +31,21 @@ export class DietService extends GenericService<Prisma.DietDelegate, Prisma.Diet
             },
         };
 
-        return await super.findOne(id, filter);
+        return await super.findAll(userId, filter);
+    }
+
+    override async findOne(userId: string, id: string, query?: Record<string, any>) {
+        const filter = {
+            ...query,
+            include: { 
+                meals: {
+                    include: {
+                        foods: true,
+                    },
+                },
+            },
+        };
+
+        return await super.findOne(userId, id, filter);
     }
 }

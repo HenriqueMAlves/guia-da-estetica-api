@@ -4,23 +4,22 @@ import { PrismaService } from "../../database/prisma.service.js";
 import { GenericService } from "../generic/generic.service.js";
 
 @Injectable()
-export class MealService extends GenericService<Prisma.MealDelegate, Prisma.MealCreateInput, Prisma.MealUpdateInput> {
+export class MealService extends GenericService<Prisma.MealDelegate, Prisma.MealUncheckedCreateInput, Prisma.MealUpdateInput> {
     constructor(private readonly prisma: PrismaService) {
         super((prisma as any).meal ?? (prisma as any).prisma?.meal);
     }
 
-    override async findAll(query?: Record<string, any>) {
-        const filter = {
-            ...query,
-            include: { 
-                foods: true,
-            },
-        };
+    protected override readonly writableFields = ['name', 'observation', 'active'];
 
-        return await super.findAll(filter);
+    protected override ownedBy(userId: string) {
+        return { diet: { userId } };
     }
 
-    override async findOne(id: string, query?: Record<string, any>) {
+    protected override connectParent(userId: string, data: Prisma.MealUncheckedCreateInput) {
+        return { diet: { connect: { id: data.dietId, userId } } };
+    }
+
+    override async findAll(userId: string, query?: Record<string, any>) {
         const filter = {
             ...query,
             include: { 
@@ -28,6 +27,17 @@ export class MealService extends GenericService<Prisma.MealDelegate, Prisma.Meal
             },
         };
 
-        return await super.findOne(id, filter);
+        return await super.findAll(userId, filter);
+    }
+
+    override async findOne(userId: string, id: string, query?: Record<string, any>) {
+        const filter = {
+            ...query,
+            include: { 
+                foods: true,
+            },
+        };
+
+        return await super.findOne(userId, id, filter);
     }
 }

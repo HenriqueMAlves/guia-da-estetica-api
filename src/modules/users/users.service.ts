@@ -9,48 +9,33 @@ export class UserService extends GenericService<Prisma.UserDelegate, Prisma.User
         super((prisma as any).user ?? (prisma as any).prisma?.user);
     }
 
-    override async create(data: Prisma.UserCreateInput) {
+    protected override readonly writableFields = ['name', 'email', 'password', 'active'];
+
+    protected override ownedBy(userId: string) {
+        return { id: userId };
+    }
+
+    protected override connectParent() {
+        return {};
+    }
+
+    override async create(userId: string, data: Prisma.UserCreateInput) {
         try {
             data.password = data.password
                 ? await super.encryptData(data.password)
                 : data.password;
-            return super.create(data);
+            return super.create(userId, data);
         } catch (error) {
             super.buildErrorResponse(error);
         }
     }
 
-    override async findAll(query?: Record<string, any>) {
-        const userFilter = {
-            ...query,
-            omit: {
-                ...(query?.omit as Record<string, any>),
-                password: true,
-            },
-            ordeBy: {
-                name: 'asc'
-            },
-        };
-
-        return super.findAll(userFilter);
-    }
-
-    override async findOne(id: string) {
-        const userFilter = {
-            omit: {
-                password: true,
-            },
-        };
-
-        return super.findOne(id, userFilter);
-    }
-
-    override async update(id: string, data: Prisma.UserUpdateInput) {
+    override async update(userId: string, id: string, data: Prisma.UserUpdateInput) {
         try {
             data.password = data.password
                 ? await super.encryptData(data.password as string)
                 : data.password;
-            return super.update(id, data);
+            return super.update(userId, id, data);
         } catch (error) {
             super.buildErrorResponse(error);
         }

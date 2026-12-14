@@ -10,18 +10,17 @@ export class DailyWorkoutService extends GenericService<Prisma.DailyWorkoutDeleg
         super((prisma as any).dailyWorkout ?? (prisma as any).prisma?.dailyWorkout);
     }
 
-    override async findAll(query?: Record<string, any>) {
-        const filter = {
-            ...query,
-            include: { 
-                exercises: true,
-            },
-        };
+    protected override readonly writableFields = ['title', 'weekday', 'observation', 'active'];
 
-        return this.orderByWeekday(await super.findAll(filter));
+    protected override ownedBy(userId: string) {
+        return { userId };
     }
 
-    override async findOne(id: string, query?: Record<string, any>) {
+    protected override connectParent(userId: string) {
+        return { user: { connect: { id: userId } } };
+    }
+
+    override async findAll(userId: string, query?: Record<string, any>) {
         const filter = {
             ...query,
             include: { 
@@ -29,7 +28,18 @@ export class DailyWorkoutService extends GenericService<Prisma.DailyWorkoutDeleg
             },
         };
 
-        return await super.findOne(id, filter);
+        return this.orderByWeekday(await super.findAll(userId, filter));
+    }
+
+    override async findOne(userId: string, id: string, query?: Record<string, any>) {
+        const filter = {
+            ...query,
+            include: { 
+                exercises: true,
+            },
+        };
+
+        return await super.findOne(userId, id, filter);
     }
 
     private orderByWeekday(response?: IStandardResponse<any>) {

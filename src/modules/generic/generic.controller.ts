@@ -8,6 +8,7 @@ import {
   Query,
   ParseUUIDPipe,
 } from '@nestjs/common';
+import { CurrentUserId } from '../auth/decorators/current-user-id.decorator.js';
 import { GenericService } from './generic.service.js';
 
 export abstract class GenericController<CreateDto, UpdateDto> {
@@ -16,28 +17,38 @@ export abstract class GenericController<CreateDto, UpdateDto> {
   ) {}
 
   @Post()
-  create(@Body() data: CreateDto) {
-    return this.service.create(data);
+  create(@CurrentUserId() userId: string, @Body() data: CreateDto) {
+    return this.service.create(userId, data);
   }
 
   @Get()
-  findAll(@Query('filter') filter?: string) {
+  findAll(@CurrentUserId() userId: string, @Query('filter') filter?: string) {
     const query = filter ? (JSON.parse(filter) as Record<string, unknown>) : {};
-    return this.service.findAll(query);
+    return this.service.findAll(userId, query);
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.service.findOne(id);
+  findOne(
+    @CurrentUserId() userId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.service.findOne(userId, id);
   }
 
   @Patch(':id')
-  update(@Param('id', ParseUUIDPipe) id: string, @Body() data: UpdateDto) {
-    return this.service.update(id, data);
+  update(
+    @CurrentUserId() userId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() data: UpdateDto,
+  ) {
+    return this.service.update(userId, id, data);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseUUIDPipe) id: string) {
-    return this.service.remove(id);
+  remove(
+    @CurrentUserId() userId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.service.remove(userId, id);
   }
 }

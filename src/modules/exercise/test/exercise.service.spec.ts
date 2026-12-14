@@ -24,6 +24,8 @@ const exercise = {
     updatedAt: new Date(),
 }
 
+const userId = 'uuid-user';
+
 describe('ExerciseService', () => {
     let service: ExerciseService;
 
@@ -37,10 +39,10 @@ describe('ExerciseService', () => {
             mockPrisma.exercise.findMany.mockResolvedValue([exercise]);
 
             const query = { where: { id: exercise.id } };
-            const result = await service.findAll(query);
+            const result = await service.findAll(userId, query);
             expect(mockPrisma.exercise.findMany).toHaveBeenCalledWith(
                 expect.objectContaining({
-                    where: { id: exercise.id },
+                    where: { AND: [{ workout: { userId } }, { id: exercise.id }] },
                 }),
             );
             expect(result).toEqual(
@@ -50,6 +52,26 @@ describe('ExerciseService', () => {
                     ]),
                 }),
             );
+        });
+    });
+
+    describe('ownership', () => {
+        it('should create the record under a parent owned by the user', async () => {
+            mockPrisma.exercise.create.mockResolvedValue({});
+
+            await service.create(userId, { name: 'Test', workoutId: 'uuid-parent' } as any);
+            expect(mockPrisma.exercise.create).toHaveBeenCalledWith({
+                data: { name: 'Test', workout: { connect: { id: 'uuid-parent', userId } } },
+            });
+        });
+
+        it('should only delete a record owned by the user', async () => {
+            mockPrisma.exercise.delete.mockResolvedValue({});
+
+            await service.remove(userId, 'uuid');
+            expect(mockPrisma.exercise.delete).toHaveBeenCalledWith({
+                where: { id: 'uuid', AND: { workout: { userId } } },
+            });
         });
     });
 });

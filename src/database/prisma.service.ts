@@ -22,7 +22,8 @@ export class PrismaService extends PrismaClient implements OnModuleInit {
     const pool = new Pool({ connectionString: databaseUrl });
     const adapter = new PrismaPg(pool);
 
-    super({ adapter });
+    // The password hash only leaves the database when a query asks for it explicitly
+    super({ adapter, omit: { user: { password: true } } });
   }
 
   async onModuleInit(): Promise<void> {

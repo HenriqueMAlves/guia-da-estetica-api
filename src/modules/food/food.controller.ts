@@ -4,7 +4,7 @@ import { GenericController } from '../generic/generic.controller.js';
 import { FoodService } from './food.service.js';
 
 @Controller('food')
-export class FoodController extends GenericController<Prisma.FoodCreateInput, Prisma.FoodUpdateInput>{
+export class FoodController extends GenericController<Prisma.FoodUncheckedCreateInput, Prisma.FoodUpdateInput>{
   constructor(private readonly foodService: FoodService) { 
     super(foodService);
   }
