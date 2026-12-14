@@ -19,7 +19,7 @@ It handles user accounts and stores each user's training sheets, diets and measu
 - [Prisma 7](https://www.prisma.io/) with PostgreSQL 16
 - Passport (JWT) and bcrypt
 - Jest and oxlint
-- Docker Compose for the local database
+- Docker and Docker Compose
 
 ## Getting started
 
@@ -46,7 +46,7 @@ It handles user accounts and stores each user's training sheets, diets and measu
 3. Start the database:
 
    ```bash
-   docker compose up -d
+   docker compose up -d postgres
    ```
 
 4. Install the dependencies, generate the Prisma client and apply the migrations:
@@ -64,6 +64,18 @@ It handles user accounts and stores each user's training sheets, diets and measu
    ```
 
 The API runs at <http://localhost:3000>.
+
+### Running everything with Docker
+
+To run the API and the database in containers, without installing Node.js, create the `.env` file as in step 2 and run:
+
+```bash
+docker compose up -d --build
+```
+
+Pending migrations are applied when the API starts. Run the same command after changing the code, and `docker compose down` to stop. The data is kept in a Docker volume.
+
+Both ways use port 3000, so stop the API container with `docker compose stop api` before running `npm run start:dev`.
 
 ### First requests
 
